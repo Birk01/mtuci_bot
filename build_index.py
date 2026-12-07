@@ -1,29 +1,49 @@
 import os
+import json
 from sentence_transformers import SentenceTransformer
 import faiss
 
-
 def chunk_markdown(text: str, chunk_size: int = 500, overlap: int = 50) -> list:
-    """Разбивает текст на чанки по заголовкам Markdown."""
-    lines = text.split('\n')
+    """
+    Разбивает текст на чанки. 
+    Сначала пытается разбить по заголовкам Markdown, 
+    а если текст без заголовков или слишком большой - режет по размеру с перекрытием.
+    """
     chunks = []
-    current_chunk = ""
     
-    for line in lines:
+    # 1. Первичное разбиение по заголовкам
+    sections = []
+    current_section = ""
+    for line in text.split('\n'):
         if line.strip().startswith('#'):
-            if current_chunk.strip():
-                chunks.append(current_chunk.strip())
-            current_chunk = line + '\n'
-        elif len(current_chunk) + len(line) < chunk_size:
-            current_chunk += line
+            if current_section.strip():
+                sections.append(current_section.strip())
+            current_section = line + '\n'
         else:
-            chunks.append(current_chunk.strip())
-            current_chunk = line
-    
-    if current_chunk.strip():
-        chunks.append(current_chunk.strip())
-    
-    return chunks
+            current_section += line + '\n'
+    if current_section.strip():
+        sections.append(current_section.strip())
+
+    # 2. Если текст вообще без заголовков, делаем из него один большой блок
+    if not sections:
+        sections = [text]
+
+    # 3. Вторичное дробление блоков, если они превышают chunk_size
+    for section in sections:
+        if len(section) <= chunk_size:
+            chunks.append(section)
+        else:
+            # Режем на куски с перекрытием (overlap)
+            start = 0
+            while start < len(section):
+                end = start + chunk_size
+                chunk = section[start:end]
+                chunks.append(chunk.strip())
+                # Сдвигаем начало, учитывая перекрытие
+                start += (chunk_size - overlap)
+                
+    # Фильтруем пустые чанки
+    return [c for c in chunks if c]
 
 
 class IndexBuilder:
@@ -35,15 +55,29 @@ class IndexBuilder:
                     chunks_path: str = "output/chunks.json"):
         """Строит FAISS индекс из markdown файла."""
         
+        print("Инициализация модели...")
         encoder = SentenceTransformer(self.embedding_model)
         
+        print(f"Чтение файла: {corpus_path}")
         with open(corpus_path, 'r', encoding='utf-8') as f:
             text = f.read()
         
-        raw_text = text.split('=== ')[1] if '===' in text else text
-        chunks = chunk_markdown(raw_text)
-        print(f"Найдено чанков: {len(chunks)}")
+        # Убрал опасный split('=== '), который мог обрезать текст.
+        # Если в файле есть метаданные, лучше их парсить регуляркой.
+        raw_text = text
         
+        print("Нарезка на чанки...")
+        chunks = chunk_markdown(raw_text, chunk_size=500, overlap=50)
+        
+        print(f"Найдено чанков: {len(chunks)}")
+        for i, chunk in enumerate(chunks[:5]):  # Показываем первые 5 для проверки
+            print(f"  Чанк {i+1}: {len(chunk)} символов (начинается с: {chunk[:40]!r})")
+        
+        if not chunks:
+            print("❌ Ошибка: Чанки пусты! Проверьте файл.")
+            return
+
+        print("Создание эмбеддингов...")
         embeddings = encoder.encode(chunks, batch_size=32, show_progress_bar=True)
         
         dim = embeddings.shape[1]
@@ -53,11 +87,10 @@ class IndexBuilder:
         os.makedirs(os.path.dirname(index_path), exist_ok=True)
         faiss.write_index(index, index_path)
         
-        import json
         with open(chunks_path, 'w', encoding='utf-8') as f:
-            json.dump(chunks[:1000], f, ensure_ascii=False)  # Ограничим хранение
+            json.dump(chunks[:1000], f, ensure_ascii=False, indent=2)
         
-        print(f"✓ Индекс сохранён в {index_path}")
+        print(f"\n✓ Индекс сохранён в {index_path}")
         print(f"✓ Чанки ({len(chunks)} штук) сохранены в {chunks_path}")
 
 
