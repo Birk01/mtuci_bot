@@ -1,0 +1,16 @@
+parse finished at понедельник,  7 декабря 2026 г. 22:03:45 (MSK)
+W1207 22:03:48.835000 97049 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Загружаю модель эмбеддингов: intfloat/multilingual-e5-base
+Инициализация модели...
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 10895.72it/s]
+Чтение файла: output/combined.md
+Нарезка на чанки...
+Найдено чанков: 3802
+  Чанк 1: 500 символов (начинается с: '=== Poryadok_provedeniya_itogovoy_attest')
+  Чанк 2: 318 символов (начинается с: 'т 25.02 2021 г., протокол №\n\n![](_page_0')
+  Чанк 3: 31 символов (начинается с: '## СИСТЕМА МЕНЕДЖМЕНТА КАЧЕСТВА')
+  Чанк 4: 319 символов (начинается с: '### ПОРЯДОК\n\n**проведения итоговой аттес')
+  Чанк 5: 493 символов (начинается с: '# **ИНФОРМАЦИОННЫЕ ДАННЫЕ О ДОКУМЕНТЕ**\n')
+Создание эмбеддингов...
+Batches:   0%|          | 0/119 [00:00<?, ?it/s]Batches:   1%|          | 1/119 [00:00<01:34,  1.25it/s]Batches:   2%|▏         | 2/119 [00:01<01:02,  1.87it/s]Batches:   3%|▎         | 3/119 [00:01<00:57,  2.02it/s]Batches:   3%|▎         | 4/119 [00:02<00:53,  2.16it/s]Batches:   4%|▍         | 5/119 [00:03<01:20,  1.42it/s]Batches:   5%|▌         | 6/119 [00:04<01:35,  1.18it/s]Batches:   6%|▌         | 7/119 [00:05<01:36,  1.16it/s]Batches:   7%|▋         | 8/119 [00:06<01:35,  1.16it/s]Batches:   8%|▊         | 9/119 [00:06<01:24,  1.30it/s]Batches:   8%|▊         | 10/119 [00:07<01:23,  1.31it/s]Batches:   9%|▉         | 11/119 [00:07<01:13,  1.47it/s]Batches:  10%|█         | 12/119 [00:08<01:06,  1.61it/s]Batches:  11%|█         | 13/119 [00:09<01:12,  1.47it/s]Batches:  12%|█▏        | 14/119 [00:09<01:11,  1.47it/s]Batches:  13%|█▎        | 15/119 [00:10<01:11,  1.45it/s]Batches:  13%|█▎        | 16/119 [00:11<01:15,  1.36it/s]Batches:  14%|█▍        | 17/119 [00:12<01:15,  1.34it/s]Batches:  15%|█▌        | 18/119 [00:12<01:06,  1.53it/s]Batches:  16%|█▌        | 19/119 [00:13<00:58,  1.70it/s]Batches:  17%|█▋        | 20/119 [00:13<01:01,  1.61it/s]Batches:  18%|█▊        | 21/119 [00:14<01:06,  1.48it/s]Batches:  18%|█▊        | 22/119 [00:15<01:12,  1.35it/s]

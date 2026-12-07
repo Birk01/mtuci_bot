@@ -78,17 +78,20 @@ class IndexBuilder:
             return
 
         print("Создание эмбеддингов...")
-        embeddings = encoder.encode(chunks, batch_size=32, show_progress_bar=True)
+        # e5-модель различает запросы и документы: к пассажам добавляется префикс.
+        passage_inputs = [f"passage: {chunk}" for chunk in chunks]
+        embeddings = encoder.encode(passage_inputs, batch_size=32,
+                                    show_progress_bar=True, normalize_embeddings=True)
         
         dim = embeddings.shape[1]
-        index = faiss.IndexFlatL2(dim)
+        index = faiss.IndexFlatIP(dim)  # внутреннее произведение = косинус для нормализованных векторов
         index.add(embeddings)
         
         os.makedirs(os.path.dirname(index_path), exist_ok=True)
         faiss.write_index(index, index_path)
         
         with open(chunks_path, 'w', encoding='utf-8') as f:
-            json.dump(chunks[:1000], f, ensure_ascii=False, indent=2)
+            json.dump(chunks, f, ensure_ascii=False, indent=2)
         
         print(f"\n✓ Индекс сохранён в {index_path}")
         print(f"✓ Чанки ({len(chunks)} штук) сохранены в {chunks_path}")

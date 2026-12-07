@@ -1,0 +1,76 @@
+Конвертирую 60 PDF файлов...
+
+PDF файлы:   0%|          | 0/60 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-07 19:33:33,480 [INFO] marker: Table processing stats: {'tables_pdftext': 1, 'tables_ocr': 3, 'tables_total': 4}
+
+PDF файлы:   2%|▏         | 1/60 [00:32<31:58, 32.52s/it]
+PDF файлы:   3%|▎         | 2/60 [01:10<34:17, 35.48s/it]  ✓ Poryadok_provedeniya_itogovoy_attestatsii_studentov_po_ne_imeyushchim_gos._akkreditatsii_OP_signed_new.pdf
+  ✓ dopol.soglashenie_k_kollektivnomu_dogovoru.pdf
+2026-12-07 19:36:31,975 [INFO] marker: Table processing stats: {'tables_pdftext': 107, 'tables_ocr': 15, 'tables_total': 118}
+
+PDF файлы:   5%|▌         | 3/60 [03:31<1:19:40, 83.86s/it]2026-12-07 19:39:47,813 [INFO] marker: Table processing stats: {'tables_pdftext': 107, 'tables_ocr': 25, 'tables_total': 10}
+
+PDF файлы:   7%|▋         | 4/60 [06:46<1:59:20, 127.86s/it]2026-12-07 19:40:26,768 [INFO] marker: Table processing stats: {'tables_pdftext': 111, 'tables_ocr': 26, 'tables_total': 5}
+
+PDF файлы:   8%|▊         | 5/60 [07:25<1:27:50, 95.83s/it] 2026-12-07 19:47:19,365 [INFO] marker: Table processing stats: {'tables_pdftext': 111, 'tables_ocr': 27, 'tables_total': 1}
+
+PDF файлы:  10%|█         | 6/60 [14:18<3:03:09, 203.50s/it]  ✓ Otchet-o-rezultatakh-samoobsledovaniya-za-2025-god.pdf
+  ✓ 9.Izmenenie-04.04.2023.pdf
+  ✓ Polozhenie-o-priyemnoy-komissii.pdf
+  ✓ 4.-ORD-SMK-449_2025_O-poryadke-i-pravilakh-primeneniya-k-obuchayushchimsya-mer-distsiplinarnogo-vzyskaniya-v-MTUSI.pdf
+2026-12-07 19:55:30,922 [INFO] marker: Table processing stats: {'tables_pdftext': 111, 'tables_ocr': 31, 'tables_total': 4}
+
+PDF файлы:  12%|█▏        | 7/60 [22:29<4:22:56, 297.68s/it]2026-12-07 19:56:53,378 [INFO] marker: Table processing stats: {'tables_pdftext': 112, 'tables_ocr': 34, 'tables_total': 4}
+
+PDF файлы:  13%|█▎        | 8/60 [23:52<3:18:39, 229.22s/it]2026-12-07 20:01:19,268 [INFO] marker: Table processing stats: {'tables_pdftext': 112, 'tables_ocr': 38, 'tables_total': 4}
+
+PDF файлы:  15%|█▌        | 9/60 [28:18<3:24:31, 240.63s/it]2026-12-07 20:04:59,489 [INFO] marker: Table processing stats: {'tables_pdftext': 112, 'tables_ocr': 39, 'tables_total': 1}
+
+PDF файлы:  17%|█▋        | 10/60 [31:58<3:15:16, 234.32s/it]  ✓ 382o1.pdf
+  ✓ Polozhenie_o_poryadke_pereraschyeta_i_vozvrata_ot_07_07_2025_1_.pdf
+  ✓ ORD-SMK-305_2024-Ob-otchislenii-obuchayushchikhsya-.pdf
+  ✓ ORD-SMK-486_2026-Polozhenie-o-poryadke-predostavleniya-obuchayushchimsya-akademicheskogo-otpuska-v-MTUSI.pdf
+2026-12-07 20:17:34,259 [INFO] marker: Table processing stats: {'tables_pdftext': 112, 'tables_ocr': 46, 'tables_total': 7}
+
+PDF файлы:  18%|█▊        | 11/60 [44:33<5:21:26, 393.61s/it]2026-12-07 20:21:30,730 [INFO] marker: Table processing stats: {'tables_pdftext': 112, 'tables_ocr': 59, 'tables_total': 13}
+
+PDF файлы:  20%|██        | 12/60 [48:29<4:36:38, 345.81s/it]  ✓ 13.-ORD-SMK-346_2024_O-tekushchem-kontrole-uspevaemosti-i-promezhutochnoy-attestatsii-obuchayushchikhsya-po-programmam-vysshego-obrazovaniya-v-MTUSI.pdf
+  ✓ 8.pdf
+2026-12-07 20:38:55,271 [INFO] marker: Table processing stats: {'tables_pdftext': 112, 'tables_ocr': 60, 'tables_total': 1}
+
+PDF файлы:  22%|██▏       | 13/60 [1:05:54<7:16:41, 557.48s/it]
+PDF файлы:  23%|██▎       | 14/60 [1:06:59<5:13:28, 408.88s/it]2026-12-07 20:42:10,353 [INFO] marker: Table processing stats: {'tables_pdftext': 112, 'tables_ocr': 64, 'tables_total': 4}
+
+PDF файлы:  25%|██▌       | 15/60 [1:09:09<4:03:30, 324.68s/it]2026-12-07 20:47:50,604 [INFO] marker: Table processing stats: {'tables_pdftext': 112, 'tables_ocr': 67, 'tables_total': 3}
+
+PDF файлы:  27%|██▋       | 16/60 [1:14:49<4:01:32, 329.37s/it]  ✓ Ustav-MTUSI.pdf
+  ✓ pr_ustav.pdf
+  ✓ Izmeneniya-v-ustav.pdf
+  ✓ ORD-SMK-309_2024-O-poryadke-organizatsii-i-osushchestvleniya-obrazovatelnoy-deyatelnosti.pdf
+2026-12-07 20:54:27,069 [INFO] marker: Table processing stats: {'tables_pdftext': 113, 'tables_ocr': 71, 'tables_total': 5}
+
+PDF файлы:  28%|██▊       | 17/60 [1:21:26<4:10:30, 349.55s/it]2026-12-07 20:59:57,491 [INFO] marker: Table processing stats: {'tables_pdftext': 113, 'tables_ocr': 72, 'tables_total': 1}
+
+PDF файлы:  30%|███       | 18/60 [1:26:56<4:00:39, 343.80s/it]  ✓ 2._Polozhenie_o_provedenii_vnutrenney_nezavisimoy_otsenki_kachestva_obrazovaniya_ORD_SMK_226_2022.pdf
+  ✓ Polozhenie_o_poryadke_i_osnovaniyakh_predostavlenii_akademicheskogo_otpuska_v_aspiranture_MTUSI_ORD_SMK_426_2025.pdf
+2026-12-07 21:00:50,960 [INFO] marker: Table processing stats: {'tables_pdftext': 124, 'tables_ocr': 72, 'tables_total': 11}
+
+PDF файлы:  32%|███▏      | 19/60 [1:27:50<2:55:21, 256.63s/it]  ✓ 2026_PP_ASP.pdf
+2026-12-07 21:09:38,451 [INFO] marker: Table processing stats: {'tables_pdftext': 124, 'tables_ocr': 81, 'tables_total': 9}
+
+PDF файлы:  33%|███▎      | 20/60 [1:36:37<3:45:17, 337.93s/it]2026-12-07 21:13:19,494 [INFO] marker: Table processing stats: {'tables_pdftext': 124, 'tables_ocr': 87, 'tables_total': 6}
+
+PDF файлы:  35%|███▌      | 21/60 [1:40:18<3:16:50, 302.84s/it]  ✓ Polozhenie-o-prakticheskoy-podgotovke.pdf
+  ✓ 136_o-Polozh.2.-O-poryadke-proved.proverki.pdf
+2026-12-07 21:28:13,022 [INFO] marker: Table processing stats: {'tables_pdftext': 129, 'tables_ocr': 102, 'tables_total': 20}
+PDF файлы:  37%|███▋      | 22/60 [1:55:12<5:04:05, 480.14s/it]2026-12-07 21:30:22,155 [INFO] marker: Table processing stats: {'tables_pdftext': 129, 'tables_ocr': 106, 'tables_total': 4}
+PDF файлы:  38%|███▊      | 23/60 [1:57:21<3:51:07, 374.78s/it]2026-12-07 21:33:16,670 [INFO] marker: Table processing stats: {'tables_pdftext': 129, 'tables_ocr': 110, 'tables_total': 4}
+PDF файлы:  40%|████      | 24/60 [2:00:15<3:08:48, 314.69s/it]  ✓ Stipendialnoe-obespechenie_2026-(izmeneniyami)-.pdf
+  ✓ 10.pdf
+  ✓ Polozhenie-ob-ustanovlenii-min.-obema-kont.-raboty-obuch.-s-prepod.-i-maks.-obema-zanyatiy-lekts.-i-semin.-tipov_signed.pdf
+2026-12-07 21:47:32,999 [INFO] marker: Table processing stats: {'tables_pdftext': 129, 'tables_ocr': 157, 'tables_total': 47}
+PDF файлы:  42%|████▏     | 25/60 [2:14:32<4:38:23, 477.24s/it]2026-12-07 21:52:12,692 [INFO] marker: Table processing stats: {'tables_pdftext': 129, 'tables_ocr': 161, 'tables_total': 4}
+PDF файлы:  43%|████▎     | 26/60 [2:19:11<3:56:49, 417.94s/it]  ✓ Kompleksnyy-plan-vospitatelnoy-raboty-2026.pdf
+  ✓ 11.pdf
+/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

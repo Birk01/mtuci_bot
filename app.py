@@ -14,11 +14,13 @@ def load_bot():
 bot = load_bot()
 
 with st.expander("⚙️ Настройки"):
+    top_k = st.slider("Количество источников", 1, 10, 3)
+    threshold = st.slider("Порог сходства", 0.0, 1.0, 0.35, 0.05)
     if st.button("Сбросить", key="reset_btn"):
         st.rerun()
 
 
-query = st.text_input("📝 Ваш вопрос о документах МТУСИ:", 
+query = st.text_input("📝 Ваш вопрос о документах МТУСИ:",
                       placeholder="Например: как зачисляют студентов на 1 курс?")
 
 
@@ -28,14 +30,14 @@ if st.button("✨ Задать вопрос", key="ask_btn"):
     else:
         with st.spinner("🤔 Ищу ответ в документах..."):
             try:
-                result = bot.ask(query)
-                with st.expander("📄 Полный ответ"):
+                result = bot.ask(query, top_k=top_k, threshold=threshold)
+                with st.expander("📄 Полный ответ", expanded=True):
                     st.markdown(result['answer'])
-                
+
                 with st.expander("📚 Источники"):
                     for i, source in enumerate(result['sources'], 1):
                         st.subheader(f"Источник {i}")
-                        st.info(f"Релевантность: 1/{source['distance']:.2f}")
+                        st.info(f"Сходство: {source['score']:.0%}")
                         st.text(source['text'][:300] + "..." if len(source['text']) > 300 else source['text'])
             except Exception as e:
                 st.error(f"Ошибка: {e}")

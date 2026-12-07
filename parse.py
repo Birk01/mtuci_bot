@@ -19,7 +19,7 @@ def parse_pdfs(pdf_dir: str, output_file: str):
     print(f"Конвертирую {total_files} PDF файлов...")
     processed = 0
     
-    with open(output_file, 'a', encoding='utf-8') as output:
+    with open(output_file, 'w', encoding='utf-8') as output:
         for pdf_file in tqdm(os.listdir(pdf_dir), desc="PDF файлы", total=total_files):
             if not pdf_file.lower().endswith('.pdf'):
                 continue
@@ -27,10 +27,10 @@ def parse_pdfs(pdf_dir: str, output_file: str):
             full_path = os.path.join(pdf_dir, pdf_file)
             
             try:
-                md_content = converter(full_path)
+                md_output = converter(full_path)
                 
                 output.write(f'=== {pdf_file}\n\n')
-                output.write(md_content[:3000])
+                output.write(md_output.markdown)
                 output.write('\n\n')
                 
                 processed += 1
