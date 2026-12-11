@@ -2,7 +2,7 @@ import streamlit as st
 import os
 
 st.set_page_config(page_title="MTUCI RAG Bot", layout="wide")
-st.title("🤖 Бот-помощник МТУСИ")
+st.title("Бот-помощник МТУСИ")
 
 
 @st.cache_resource
@@ -13,14 +13,14 @@ def load_bot():
 
 bot = load_bot()
 
-with st.expander("⚙️ Настройки"):
+with st.expander("Настройки"):
     top_k = st.slider("Количество источников", 1, 10, 3)
     threshold = st.slider("Порог сходства", 0.0, 1.0, 0.35, 0.05)
     if st.button("Сбросить", key="reset_btn"):
         st.rerun()
 
 
-query = st.text_input("📝 Ваш вопрос о документах МТУСИ:",
+query = st.text_input("Ваш вопрос о документах МТУСИ:",
                       placeholder="Например: как зачисляют студентов на 1 курс?")
 
 
@@ -29,11 +29,11 @@ if st.button("✨ Задать вопрос", key="ask_btn"):
         st.warning("Введите вопрос!")
     else:
         try:
-            with st.spinner("🤔 Ищу релевантные документы..."):
+            with st.spinner("Ищу релевантные документы..."):
                 sources = bot.retrieve(query, top_k=top_k, threshold=threshold)
 
-            st.markdown("#### 📄 Ответ")
-            with st.spinner("✍️ Генерирую ответ..."):
+            st.markdown("####Ответ")
+            with st.spinner("Генерирую ответ..."):
                 st.write_stream(bot.stream_answer(query, sources))
 
             with st.expander("📚 Источники"):

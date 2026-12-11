@@ -25,4 +25,4 @@ c.drawString(100, 450, "3.1. При отчислении из университ
 c.drawString(100, 430, "3.2. При нарушении правил.")
 
 c.save()
-print("✅ Тестовый PDF создан: pdfs/test.pdf")
+print("Тестовый PDF создан: pdfs/test.pdf")
